@@ -1,59 +1,111 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Blog API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A RESTful API for a blog application built with Laravel 11 and Sanctum authentication.
 
-## About Laravel
+## Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel 11
+- Laravel Sanctum (Token Authentication)
+- MySQL
+- PHP 8.2
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Authentication (Register, Login, Logout, Me)
+- Role & Permission (Admin & User)
+- Category Management (Admin only)
+- Post Management (Admin only)
+- Comment System (Authenticated users)
+- Pagination
+- Consistent JSON Response
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. Clone the repository
+```bash
+git clone https://github.com/{username}/blog-api.git
+cd blog-api
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. Install dependencies
+```bash
+composer install
+```
 
-## Laravel Sponsors
+3. Copy environment file
+```bash
+cp .env.example .env
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. Generate application key
+```bash
+php artisan key:generate
+```
 
-### Premium Partners
+5. Configure database in `.env` file
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=blog_api
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+6. Run migrations and seeders
+```bash
+php artisan migrate:fresh --seed
+```
 
-## Contributing
+7. Start the server
+```bash
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## API Endpoints
 
-## Code of Conduct
+### Auth
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| POST | /api/auth/register | Register new user | No |
+| POST | /api/auth/login | Login user | No |
+| GET | /api/auth/me | Get current user | Yes |
+| POST | /api/auth/logout | Logout user | Yes |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Category
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| GET | /api/categories | Get all categories | No |
+| GET | /api/categories/{id} | Get single category | No |
+| POST | /api/categories | Create category | Admin |
+| PUT | /api/categories/{id} | Update category | Admin |
+| DELETE | /api/categories/{id} | Delete category | Admin |
 
-## Security Vulnerabilities
+### Post
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| GET | /api/posts | Get all posts | No |
+| GET | /api/posts/{id} | Get single post | No |
+| POST | /api/posts | Create post | Admin |
+| PUT | /api/posts/{id} | Update post | Admin |
+| DELETE | /api/posts/{id} | Delete post | Admin |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Comment
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| POST | /api/posts/{post}/comments | Create comment | Yes |
+| DELETE | /api/posts/comments/{id} | Delete comment | Yes |
 
-## License
+## Default Users (Seeder)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@example.com | password123 |
+| User | user@example.com | password123 |
+```
+
+---
+
+Untuk **description repo** di GitHub, nanti isi dengan:
+```
+RESTful Blog API built with Laravel 11 & Sanctum. Features auth, role-based access, categories, posts, and comments.
